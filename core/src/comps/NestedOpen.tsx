@@ -52,7 +52,7 @@ export const NestedOpen = <T extends object>(props: NestedOpenProps<T>) => {
   const compProps = { keyName, value, keys, parentValue };
   return (
     <span {...reset}>
-      {showArrow && <Arrow style={arrowStyle} expandKey={expandKey} {...compProps} />}
+      {showArrow && <Arrow style={arrowStyle} expandKey={expandKey} isExpanded={isExpanded} {...compProps} />}
       {(keyName || typeof keyName === 'number') && <KayName {...compProps} />}
       <SetComp value={initialValue} keyName={keyName!} />
       <MapComp value={initialValue} keyName={keyName!} />
