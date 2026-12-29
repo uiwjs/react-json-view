@@ -80,6 +80,13 @@ it('skips key editing when editable is false and still renders children', async 
   expect(screen.getByText('text').getAttribute('contenteditable')).toBeNull();
 });
 
+it('stops editing keys when editable changes to false', () => {
+  const { rerender } = render(<JsonViewEditor value={{ name: 'ada' }} />);
+  expect(screen.getByText('name').getAttribute('contenteditable')).toBe('false');
+  rerender(<JsonViewEditor value={{ name: 'ada' }} editable={false} />);
+  expect(screen.getByText('name').getAttribute('contenteditable')).toBeNull();
+});
+
 it('updates the editor store and exposes the default context', () => {
   const onEdit = () => true;
   const next = () => false;
