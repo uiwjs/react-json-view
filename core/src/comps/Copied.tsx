@@ -44,7 +44,17 @@ export const Copied = <T extends object, K extends TagType>(props: CopiedProps<T
     } else if (value instanceof Date) {
       copyText = value.toLocaleString();
     } else {
-      copyText = JSON.stringify(value, (_, v) => (typeof v === 'bigint' ? bigIntToString(v) : v), 2);
+      copyText = JSON.stringify(
+        value,
+        (_, v) => {
+          if (typeof v === 'bigint') return bigIntToString(v);
+          // JSON.stringify turns a Set or Map into `{}`, copy the entries that are shown instead.
+          if (v instanceof Set) return Array.from(v);
+          if (v instanceof Map) return Object.fromEntries(v);
+          return v;
+        },
+        2,
+      );
     }
 
     // Apply beforeCopy transformation if provided

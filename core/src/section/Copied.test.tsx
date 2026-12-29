@@ -245,6 +245,19 @@ it('render <JsonView.Copied />, copy Object with BigInt test case', async () => 
   jest.restoreAllMocks();
 });
 
+it('copies the entries of a nested Set and Map', () => {
+  const onCopied = jest.fn();
+  const value = { set: new Set([1, 2]), map: new Map([['list', new Set(['a'])]]) };
+  const { container } = render(
+    <JsonView value={value} onCopied={onCopied}>
+      <JsonView.Copied data-testid="copied" />
+    </JsonView>,
+  );
+  fireEvent.mouseEnter(container.lastElementChild!);
+  fireEvent.click(screen.getByTestId('copied'));
+  expect(JSON.parse(onCopied.mock.calls[0][0])).toEqual({ set: [1, 2], map: { list: ['a'] } });
+});
+
 it('copies a Date with onCopied and beforeCopy', async () => {
   const writeText = jest.fn().mockResolvedValue(undefined);
   jest.spyOn(navigator.clipboard, 'writeText').mockImplementation(writeText);
