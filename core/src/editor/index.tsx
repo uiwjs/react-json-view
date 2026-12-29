@@ -23,7 +23,7 @@ const JsonViewEditor = forwardRef<HTMLDivElement, JsonViewEditorProps<object>>((
   const { children, onEdit, editable = true, ...reset } = props;
   const [state, dispatch] = useStoreReducer({ onEdit });
   return (
-    <Context.Provider value={state}>
+    <Context.Provider value={{ ...state, onEdit }}>
       <Dispatch.Provider value={dispatch}>
         <JsonView {...reset} shortenTextAfterLength={0} ref={ref}>
           {editable && <JsonView.KeyName render={KeyNameRender} />}

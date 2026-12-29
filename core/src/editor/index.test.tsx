@@ -64,6 +64,19 @@ it('blurs a key when onEdit is omitted', async () => {
   expect(key.textContent).toBe('name');
 });
 
+it('calls the onEdit of the last render', () => {
+  const first = jest.fn(() => true);
+  const second = jest.fn(() => true);
+  const { rerender } = render(<JsonViewEditor value={{ name: 'ada' }} onEdit={first} />);
+  rerender(<JsonViewEditor value={{ name: 'ada' }} onEdit={second} />);
+  const key = screen.getByText('name');
+  fireEvent.click(key);
+  key.textContent = 'title';
+  fireEvent.blur(key);
+  expect(first).not.toHaveBeenCalled();
+  expect(second).toHaveBeenCalledTimes(1);
+});
+
 it('skips key editing when editable is false and still renders children', async () => {
   const ref = createRef<HTMLDivElement>();
   render(
