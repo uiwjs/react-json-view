@@ -150,3 +150,22 @@ it('does not highlight when both numbers are NaN', () => {
   });
   expect(highlightContainerRef.current.animate).not.toHaveBeenCalled();
 });
+
+it.each([
+  ['undefined to a value', undefined, 1, true],
+  ['undefined to null', undefined, null, true],
+  ['one Date to another', new Date(1000), new Date(1001), true],
+  ['null to a Date', null, new Date(1000), true],
+  ['a Date to an equal Date', new Date(1000), new Date(1000), false],
+  ['one URL to another', new URL('https://a.com'), new URL('https://b.com'), true],
+  ['a URL to an equal URL', new URL('https://a.com'), new URL('https://a.com'), false],
+])('highlights only a real change: %s', (_name, from, to, highlighted) => {
+  const highlightContainer = { current: { animate: jest.fn() } } as any;
+  const { rerender } = renderHook(
+    ({ value }: { value: unknown }) => useHighlight({ value, highlightUpdates: true, highlightContainer }),
+    { initialProps: { value: from as unknown } },
+  );
+  expect(highlightContainer.current.animate).not.toHaveBeenCalled();
+  rerender({ value: to });
+  expect(highlightContainer.current.animate).toHaveBeenCalledTimes(highlighted ? 1 : 0);
+});
