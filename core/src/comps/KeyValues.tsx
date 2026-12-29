@@ -59,9 +59,9 @@ export const KeyValues = <T extends object>(props: KeyValuesProps<T>) => {
   };
   return (
     <div className="w-rjv-wrap" style={style}>
-      {entries.map(([key, val], idx) => {
+      {entries.map(([key, val]) => {
         return (
-          <KeyValuesItem parentValue={value} keyName={key} keys={[...keys, key]} value={val} key={idx} level={level} />
+          <KeyValuesItem parentValue={value} keyName={key} keys={[...keys, key]} value={val} key={key} level={level} />
         );
       })}
     </div>
