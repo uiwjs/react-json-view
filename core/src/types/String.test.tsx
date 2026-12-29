@@ -40,3 +40,27 @@ it('renders <JsonView.String /> test case', async () => {
   });
   expect(value.innerHTML).toBe('Lorem ipsum dolor sit amet. Lo...');
 });
+
+it('updates the ellipsis when the string changes', async () => {
+  const user = userEvent.setup();
+  const long = 'a'.repeat(40);
+  const short = `${'a'.repeat(30)}...`;
+  const { container, rerender } = render(<JsonView value={{ text: long }} />);
+  const text = () => container.querySelector('.w-rjv-value')!.textContent;
+  expect(text()).toBe(short);
+
+  rerender(<JsonView value={{ text: 'short' }} />);
+  expect(text()).toBe('short');
+
+  rerender(<JsonView value={{ text: long }} />);
+  expect(text()).toBe(short);
+
+  await act(async () => {
+    await user.click(container.querySelector('.w-rjv-value')!);
+  });
+  expect(text()).toBe(long);
+
+  // A string that the user opened stays open while it grows.
+  rerender(<JsonView value={{ text: `${long}b` }} />);
+  expect(text()).toBe(`${long}b`);
+});
