@@ -193,3 +193,22 @@ it('leaves numeric keys unsorted', () => {
   rerender(<JsonView value={{ nums: [3, 1, 2] }} objectSortKeys />);
   expect(readValues()).toEqual(['3', '1', '2']);
 });
+
+it('keeps the collapsed state with its key when an earlier key is removed', () => {
+  const { rerender } = render(<JsonView value={{ first: { a: 1 }, second: { b: 2 } }} />);
+  fireEvent.click(screen.getByText('first'));
+  expect(screen.queryByText('a')).toBeNull();
+
+  rerender(<JsonView value={{ second: { b: 2 } }} />);
+  expect(screen.getByText('b')).toBeTruthy();
+});
+
+it('keeps the collapsed state with its key when objectSortKeys changes the order', () => {
+  const value = { b: { x: 1 }, a: { y: 2 } };
+  const { rerender } = render(<JsonView value={value} />);
+  fireEvent.click(screen.getByText('b'));
+
+  rerender(<JsonView value={value} objectSortKeys />);
+  expect(screen.queryByText('x')).toBeNull();
+  expect(screen.getByText('y')).toBeTruthy();
+});
