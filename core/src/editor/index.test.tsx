@@ -49,6 +49,7 @@ it('rejects an edit when onEdit returns false', async () => {
     keyName: 'name',
   });
   expect(key.getAttribute('contenteditable')).toBe('false');
+  expect(key.textContent).toBe('name');
 });
 
 it('blurs a key when onEdit is omitted', async () => {
