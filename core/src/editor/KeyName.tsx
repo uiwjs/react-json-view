@@ -42,6 +42,9 @@ const Child = <T extends object>(props: ChildProps<T>) => {
     const callback = onEdit && onEdit({ value: evn.target.textContent, oldValue: value, keyName });
     if (callback) {
       setCurrentValue(evn.target.textContent);
+    } else if (callback === false) {
+      // The user typed into the DOM directly, so React does not restore the old key.
+      evn.target.textContent = String(currentValue);
     }
   };
 
