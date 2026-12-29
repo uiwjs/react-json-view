@@ -171,6 +171,25 @@ it('render <JsonView.Copied />, copy Infinity test case', async () => {
   jest.restoreAllMocks();
 });
 
+it.each([
+  ['-Infinity', -Infinity],
+  ['undefined', undefined],
+])('copies %s as text', async (text, value) => {
+  const user = userEvent.setup();
+  const writeTextMock = jest.fn().mockResolvedValue(undefined);
+  jest.spyOn(navigator.clipboard, 'writeText').mockImplementation(writeTextMock);
+  const onCopied = jest.fn();
+  const { container } = render(<JsonView value={{ value }} onCopied={onCopied} />);
+  const line = container.querySelector('.w-rjv-line')!;
+  fireEvent.mouseEnter(line);
+  await act(async () => {
+    await user.click(line.querySelector('.w-rjv-copied')!);
+  });
+  expect(writeTextMock).toHaveBeenCalledWith(text);
+  expect(onCopied).toHaveBeenCalledWith(text, value);
+  jest.restoreAllMocks();
+});
+
 it('render <JsonView.Copied />, copy BigInt test case', async () => {
   const user = userEvent.setup();
 
