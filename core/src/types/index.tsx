@@ -62,8 +62,9 @@ export const TypeString: FC<TypeProps> = ({ children = '', keyName, keys }) => {
   const { shortenTextAfterLength: length = 30, stringEllipsis = '...' } = useStore();
   const { as, render, ...reset } = Str;
   const childrenStr = children as string;
-  const [shorten, setShorten] = useState(length && childrenStr.length > length);
-  useEffect(() => setShorten(length && childrenStr.length > length), [length]);
+  const [opened, setOpened] = useState(false);
+  useEffect(() => setOpened(false), [length]);
+  const shorten = length && childrenStr.length > length && !opened;
   const Comp = as || 'span';
   const style: CSS.Properties<string | number> = {
     ...defalutStyle,
@@ -77,7 +78,7 @@ export const TypeString: FC<TypeProps> = ({ children = '', keyName, keys }) => {
     };
     if (childrenStr.length > length) {
       reset.onClick = () => {
-        setShorten(!shorten);
+        setOpened(!opened);
       };
     }
   }
