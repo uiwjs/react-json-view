@@ -14,10 +14,20 @@ interface UseHighlight {
   highlightContainer: React.MutableRefObject<HTMLSpanElement | null>;
 }
 
-export function useHighlight({ value, highlightUpdates, highlightContainer }: UseHighlight) {
-  const prevValue = usePrevious(value);
+// A Date or URL is shown as a plain value, so compare it by its content instead of skipping it as an object.
+const toComparable = (value: any) => {
+  if (value instanceof Date) return `date ${value.getTime()}`;
+  if (value instanceof URL) return `url ${value.href}`;
+  return value;
+};
+
+export function useHighlight({ value: currentValue, highlightUpdates, highlightContainer }: UseHighlight) {
+  const value = toComparable(currentValue);
+  // Wrapped, so that a previous value of `undefined` is not taken for the first render.
+  const prev = usePrevious({ value });
   const isHighlight = useMemo(() => {
-    if (!highlightUpdates || prevValue === undefined) return false;
+    if (!highlightUpdates || !prev) return false;
+    const prevValue = prev.value;
     // highlight if value type changed
     if (typeof value !== typeof prevValue) {
       return true;
