@@ -32,8 +32,14 @@ export const Container = forwardRef(<T extends object>(props: ContainerProps<T>,
   const subkeyid = useIdCompat();
   const defaultClassNames = [className, 'w-rjv-inner'].filter(Boolean).join(' ');
   const reset: React.HTMLAttributes<HTMLDivElement> = {
-    onMouseEnter: () => dispatch({ [subkeyid]: true }),
-    onMouseLeave: () => dispatch({ [subkeyid]: false }),
+    onMouseEnter: (evn) => {
+      elmProps.onMouseEnter?.(evn);
+      dispatch({ [subkeyid]: true });
+    },
+    onMouseLeave: (evn) => {
+      elmProps.onMouseLeave?.(evn);
+      dispatch({ [subkeyid]: false });
+    },
   };
   return (
     <div className={defaultClassNames} ref={ref} {...elmProps} {...reset}>

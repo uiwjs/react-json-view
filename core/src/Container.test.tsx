@@ -1,6 +1,6 @@
 import React, { act } from 'react';
 import userEvent from '@testing-library/user-event';
-import { screen, render, waitFor } from '@testing-library/react';
+import { screen, render, waitFor, fireEvent } from '@testing-library/react';
 import JsonView from './';
 
 const avatar = 'https://i.imgur.com/MK3eW3As.jpg';
@@ -37,4 +37,20 @@ it('renders <JsonView /> Container test case', async () => {
   await waitFor(() => {
     expect(divref.current instanceof HTMLDivElement).toBeTruthy();
   });
+});
+
+it('calls onMouseEnter and onMouseLeave of <JsonView /> and still shows the copy button', () => {
+  const onMouseEnter = jest.fn();
+  const onMouseLeave = jest.fn();
+  const { container } = render(
+    <JsonView value={example} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+      <JsonView.Copied data-testid="copied" />
+    </JsonView>,
+  );
+  fireEvent.mouseEnter(container.firstElementChild!);
+  expect(onMouseEnter).toHaveBeenCalledTimes(1);
+  expect(screen.getByTestId('copied')).toBeTruthy();
+  fireEvent.mouseLeave(container.firstElementChild!);
+  expect(onMouseLeave).toHaveBeenCalledTimes(1);
+  expect(screen.queryByTestId('copied')).toBeNull();
 });
