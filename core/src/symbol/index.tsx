@@ -60,12 +60,12 @@ export const Colon = <T extends object>(props: SymbolsElementResult<T>) => {
 Colon.displayName = 'JVR.Colon';
 
 export const Arrow = <T extends TagType, K extends object>(
-  props: SymbolsElement<T> & { expandKey: string } & SymbolsElementResult<K>,
+  props: SymbolsElement<T> & { expandKey: string; isExpanded?: boolean } & SymbolsElementResult<K>,
 ) => {
   const { Arrow: Comp = {} } = useSymbolsStore();
   const expands = useExpandsStore();
   const { expandKey, style: resetStyle, value, parentValue, keyName, keys } = props;
-  const isExpanded = !!expands[expandKey];
+  const isExpanded = props.isExpanded ?? !!expands[expandKey];
   const { as, style, render, ...reset } = Comp;
   const Elm = as || 'span';
   const isRender = render && typeof render === 'function';
