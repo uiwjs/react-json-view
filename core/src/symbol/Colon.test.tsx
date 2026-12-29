@@ -61,3 +61,18 @@ it('supplies colon keys when the caller omits them', async () => {
     expect(seen).toEqual(expect.arrayContaining([[], ['k']]));
   });
 });
+
+it('follows the current props of <JsonView.Colon /> and restores the default when it is removed', () => {
+  const colon = () => container.querySelector<HTMLElement>('.w-rjv-colon')!;
+  const view = (children?: React.ReactNode) => <JsonView value={{ a: 1 }}>{children}</JsonView>;
+  const { container, rerender } = render(view(<JsonView.Colon className="custom" style={{ fontSize: 20 }} />));
+  expect(colon().className).toBe('w-rjv-colon custom');
+  expect(colon().style.fontSize).toBe('20px');
+
+  rerender(view(<JsonView.Colon className="custom" />));
+  expect(colon().className).toBe('w-rjv-colon custom');
+  expect(colon().style.fontSize).toBe('');
+
+  rerender(view());
+  expect(colon().className).toBe('w-rjv-colon');
+});

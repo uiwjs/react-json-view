@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSymbolsDispatch, type SymbolsElement } from '../store/Symbols';
 import { useTypesDispatch, type TagType, type TypesElement } from '../store/Types';
 import { useSectionDispatch, type SectionElement } from '../store/Section';
@@ -9,18 +9,21 @@ export function useSymbolsRender<K extends TagType>(
   key: string,
 ) {
   const dispatch = useSymbolsDispatch();
-  const cls = [currentProps.className, props.className].filter(Boolean).join(' ');
+  // `currentProps` comes from the store and includes the last `props`, so merge into what was there first.
+  const { current: defaultProps } = useRef(currentProps);
+  const cls = [defaultProps.className, props.className].filter(Boolean).join(' ');
   const reset = {
-    ...currentProps,
+    ...defaultProps,
     ...props,
     className: cls,
     style: {
-      ...currentProps.style,
+      ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || currentProps.children,
+    children: props.children || defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
+  useEffect(() => () => dispatch({ [key]: defaultProps }), []);
 }
 
 export function useTypesRender<K extends TagType>(
@@ -29,18 +32,20 @@ export function useTypesRender<K extends TagType>(
   key: string,
 ) {
   const dispatch = useTypesDispatch();
-  const cls = [currentProps.className, props.className].filter(Boolean).join(' ');
+  const { current: defaultProps } = useRef(currentProps);
+  const cls = [defaultProps.className, props.className].filter(Boolean).join(' ');
   const reset = {
-    ...currentProps,
+    ...defaultProps,
     ...props,
     className: cls,
     style: {
-      ...currentProps.style,
+      ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || currentProps.children,
+    children: props.children || defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
+  useEffect(() => () => dispatch({ [key]: defaultProps }), []);
 }
 
 export function useSectionRender<K extends TagType>(
@@ -49,16 +54,18 @@ export function useSectionRender<K extends TagType>(
   key: string,
 ) {
   const dispatch = useSectionDispatch();
-  const cls = [currentProps.className, props.className].filter(Boolean).join(' ');
+  const { current: defaultProps } = useRef(currentProps);
+  const cls = [defaultProps.className, props.className].filter(Boolean).join(' ');
   const reset = {
-    ...currentProps,
+    ...defaultProps,
     ...props,
     className: cls,
     style: {
-      ...currentProps.style,
+      ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || currentProps.children,
+    children: props.children || defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
+  useEffect(() => () => dispatch({ [key]: defaultProps }), []);
 }
