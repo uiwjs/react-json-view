@@ -53,7 +53,8 @@ export const NestedOpen = <T extends object>(props: NestedOpenProps<T>) => {
   return (
     <span {...reset}>
       {showArrow && <Arrow style={arrowStyle} expandKey={expandKey} isExpanded={isExpanded} {...compProps} />}
-      {(keyName || typeof keyName === 'number') && <KayName {...compProps} />}
+      {/* A nested node always has `keys`, its own key can be an empty string. */}
+      {(keyName || typeof keyName === 'number' || keys.length > 0) && <KayName {...compProps} />}
       <SetComp value={initialValue} keyName={keyName!} />
       <MapComp value={initialValue} keyName={keyName!} />
       <BracketsOpen isBrackets={isArray || isMySet} {...compProps} />

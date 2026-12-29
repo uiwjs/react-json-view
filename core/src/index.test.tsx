@@ -212,3 +212,10 @@ it('keeps the collapsed state with its key when objectSortKeys changes the order
   expect(screen.queryByText('x')).toBeNull();
   expect(screen.getByText('y')).toBeTruthy();
 });
+
+it('shows an empty key of a nested object', () => {
+  const { container } = render(
+    <JsonView value={{ packages: { '': { name: 'app' } } }} displayDataTypes={false} displayObjectSize={false} />,
+  );
+  expect(container.textContent).toBe('{"packages":{"":{"name":"app"}}}');
+});
