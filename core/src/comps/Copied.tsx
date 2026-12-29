@@ -37,10 +37,8 @@ export const Copied = <T extends object, K extends TagType>(props: CopiedProps<T
   const click = (event: React.MouseEvent<SVGSVGElement, MouseEvent>) => {
     event.stopPropagation();
     let copyText = '';
-    if (typeof value === 'number' && value === Infinity) {
-      copyText = 'Infinity';
-    } else if (typeof value === 'number' && isNaN(value)) {
-      copyText = 'NaN';
+    if (value === undefined || (typeof value === 'number' && !isFinite(value))) {
+      copyText = String(value);
     } else if (typeof value === 'bigint') {
       copyText = bigIntToString(value);
     } else if (value instanceof Date) {
