@@ -25,7 +25,7 @@ export const KeyNameComp = <T extends object>(props: PropsWithChildren<KeyNameCo
   };
   const { KeyName: Comp = {} } = useSectionStore();
   const { as, render, ...reset } = Comp;
-  reset.style = { ...reset.style, ...style };
+  reset.style = { ...style, ...reset.style };
   const Elm = as || 'span';
   const child =
     render &&

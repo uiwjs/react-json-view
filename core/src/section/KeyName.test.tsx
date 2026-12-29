@@ -49,3 +49,12 @@ it('fills keys when KeyNameComp is rendered without them', async () => {
   expect(screen.getByText('solo')).toBeTruthy();
   expect(screen.getByText('bare')).toBeTruthy();
 });
+
+it('lets the style of <JsonView.KeyName /> replace the default color', () => {
+  render(
+    <JsonView value={{ name: 'ada' }}>
+      <JsonView.KeyName style={{ color: 'red' }} />
+    </JsonView>,
+  );
+  expect(screen.getByText('name').style.color).toBe('red');
+});
