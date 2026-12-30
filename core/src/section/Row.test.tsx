@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import JsonView from '../';
 
 it('renders a custom row from the section render callback', async () => {
@@ -34,4 +34,25 @@ it('renders the row element when render returns nothing', async () => {
   await waitFor(() => {
     expect(screen.getByText('a')).toBeTruthy();
   });
+});
+
+it.each([
+  ['a plain row', undefined],
+  ['a custom row', (props: object) => <div {...props} />],
+])('calls the mouse handlers of %s and still shows the copy button', (_, renderRow) => {
+  const onMouseEnter = jest.fn();
+  const onMouseLeave = jest.fn();
+  const { container } = render(
+    <JsonView value={{ a: 1 }}>
+      <JsonView.Row onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} render={renderRow} />
+    </JsonView>,
+  );
+  const row = container.querySelector('.w-rjv-line')!;
+  fireEvent.mouseEnter(row);
+  expect(onMouseEnter).toHaveBeenCalledTimes(1);
+  expect(row.querySelector('.w-rjv-copied')).toBeTruthy();
+
+  fireEvent.mouseLeave(row);
+  expect(onMouseLeave).toHaveBeenCalledTimes(1);
+  expect(row.querySelector('.w-rjv-copied')).toBeNull();
 });
