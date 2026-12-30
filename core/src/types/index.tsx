@@ -77,8 +77,10 @@ export const TypeString: FC<TypeProps> = ({ children = '', keyName, keys }) => {
       cursor: childrenStr.length <= length ? 'initial' : 'pointer',
     };
     if (childrenStr.length > length) {
-      reset.onClick = () => {
+      const { onClick } = reset;
+      reset.onClick = (evn: React.MouseEvent<HTMLSpanElement>) => {
         setOpened(!opened);
+        onClick?.(evn);
       };
     }
   }

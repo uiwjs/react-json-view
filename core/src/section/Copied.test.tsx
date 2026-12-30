@@ -366,3 +366,19 @@ it('falls back to execCommand and clears the copied state', async () => {
     jest.useRealTimers();
   }
 });
+
+it('calls onClick of the copy button and copies the value', async () => {
+  const writeText = jest.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+  const onClick = jest.fn();
+  const { container } = render(
+    <JsonView value={{ a: 1 }}>
+      <JsonView.Copied onClick={onClick} />
+    </JsonView>,
+  );
+  const line = container.querySelector('.w-rjv-line')!;
+  fireEvent.mouseEnter(line);
+  await act(async () => void fireEvent.click(line.querySelector('.w-rjv-copied')!));
+  expect(onClick).toHaveBeenCalledTimes(1);
+  expect(writeText).toHaveBeenCalledWith('1');
+});

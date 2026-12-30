@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { screen, render } from '@testing-library/react';
+import { fireEvent, screen, render } from '@testing-library/react';
 import { act } from 'react';
 import JsonView from '..';
 
@@ -63,4 +63,20 @@ it('updates the ellipsis when the string changes', async () => {
   // A string that the user opened stays open while it grows.
   rerender(<JsonView value={{ text: `${long}b` }} />);
   expect(text()).toBe(`${long}b`);
+});
+
+it('calls onClick of a short and of a long string', () => {
+  const onClick = jest.fn();
+  const { container } = render(
+    <JsonView value={{ short: 'abc', long: 'a'.repeat(40) }}>
+      <JsonView.String onClick={onClick} />
+    </JsonView>,
+  );
+  const [short, long] = Array.from(container.querySelectorAll('.w-rjv-value'));
+  fireEvent.click(short);
+  expect(onClick).toHaveBeenCalledTimes(1);
+
+  fireEvent.click(long);
+  expect(onClick).toHaveBeenCalledTimes(2);
+  expect(long.textContent).toBe('a'.repeat(40));
 });
