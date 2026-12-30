@@ -20,7 +20,7 @@ export function useSymbolsRender<K extends TagType>(
       ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || defaultProps.children,
+    children: props.children ?? defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
   useEffect(() => () => dispatch({ [key]: defaultProps }), []);
@@ -42,7 +42,7 @@ export function useTypesRender<K extends TagType>(
       ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || defaultProps.children,
+    children: props.children ?? defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
   useEffect(() => () => dispatch({ [key]: defaultProps }), []);
@@ -64,7 +64,7 @@ export function useSectionRender<K extends TagType>(
       ...defaultProps.style,
       ...props.style,
     },
-    children: props.children || defaultProps.children,
+    children: props.children ?? defaultProps.children,
   };
   useEffect(() => dispatch({ [key]: reset }), [props]);
   useEffect(() => () => dispatch({ [key]: defaultProps }), []);
