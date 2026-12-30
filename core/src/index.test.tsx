@@ -224,3 +224,30 @@ it('shows an empty key of a nested object', () => {
   );
   expect(container.textContent).toBe('{"packages":{"":{"name":"app"}}}');
 });
+
+it('passes the path of a nested value to every render function', () => {
+  const value = { list: { set: new Set([1]), map: new Map([['a', 1]]) } };
+  const paths: Record<string, unknown> = {};
+  const parents: Record<string, unknown> = {};
+  const save = (name: string) => (_: unknown, result: { keyName?: unknown; keys?: unknown; parentValue?: unknown }) => {
+    paths[`${name} ${result.keyName}`] = result.keys;
+    parents[`${name} ${result.keyName}`] = result.parentValue;
+    return null;
+  };
+  render(
+    <JsonView value={value}>
+      <JsonView.CountInfo render={save('CountInfo')} />
+      <JsonView.CountInfoExtra render={save('CountInfoExtra')} />
+      <JsonView.Ellipsis render={save('Ellipsis')} />
+      <JsonView.Set render={save('Set')} />
+      <JsonView.Map render={save('Map')} />
+    </JsonView>,
+  );
+  ['CountInfo', 'CountInfoExtra', 'Ellipsis', 'Set'].forEach((name) => {
+    expect(paths[`${name} set`]).toEqual(['list', 'set']);
+  });
+  expect(paths['Map map']).toEqual(['list', 'map']);
+  ['CountInfo', 'CountInfoExtra', 'Ellipsis'].forEach((name) => {
+    expect(parents[`${name} set`]).toBe(value.list);
+  });
+});

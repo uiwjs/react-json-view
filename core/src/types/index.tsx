@@ -17,13 +17,13 @@ export const bigIntToString = (bi?: BigInt | string) => {
   return bi ? bi.toString() + 'n' : '0n';
 };
 
-export const SetComp: FC<PropsWithChildren<{ value: unknown; keyName: string | number }>> = ({ value, keyName }) => {
+export const SetComp: FC<TypeProps & { value: unknown }> = ({ value, keyName, keys }) => {
   const { Set: Comp = {}, displayDataTypes } = useTypesStore();
   const isSet = value instanceof Set;
   if (!isSet || !displayDataTypes) return null;
   const { as, render, ...reset } = Comp;
   const isRender = render && typeof render === 'function';
-  const type = isRender && render(reset, { type: 'type', value, keyName });
+  const type = isRender && render(reset, { type: 'type', value, keyName, keys });
   if (type) return type;
 
   const Elm = as || 'span';
@@ -32,13 +32,13 @@ export const SetComp: FC<PropsWithChildren<{ value: unknown; keyName: string | n
 
 SetComp.displayName = 'JVR.SetComp';
 
-export const MapComp: FC<PropsWithChildren<{ value: unknown; keyName: string | number }>> = ({ value, keyName }) => {
+export const MapComp: FC<TypeProps & { value: unknown }> = ({ value, keyName, keys }) => {
   const { Map: Comp = {}, displayDataTypes } = useTypesStore();
   const isMap = value instanceof Map;
   if (!isMap || !displayDataTypes) return null;
   const { as, render, ...reset } = Comp;
   const isRender = render && typeof render === 'function';
-  const type = isRender && render(reset, { type: 'type', value, keyName });
+  const type = isRender && render(reset, { type: 'type', value, keyName, keys });
   if (type) return type;
 
   const Elm = as || 'span';

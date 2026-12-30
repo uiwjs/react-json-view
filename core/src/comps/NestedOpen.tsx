@@ -55,13 +55,13 @@ export const NestedOpen = <T extends object>(props: NestedOpenProps<T>) => {
       {showArrow && <Arrow style={arrowStyle} expandKey={expandKey} isExpanded={isExpanded} {...compProps} />}
       {/* A nested node always has `keys`, its own key can be an empty string. */}
       {(keyName || typeof keyName === 'number' || keys.length > 0) && <KayName {...compProps} />}
-      <SetComp value={initialValue} keyName={keyName!} />
-      <MapComp value={initialValue} keyName={keyName!} />
+      <SetComp value={initialValue} keyName={keyName!} keys={keys} />
+      <MapComp value={initialValue} keyName={keyName!} keys={keys} />
       <BracketsOpen isBrackets={isArray || isMySet} {...compProps} />
-      <EllipsisComp keyName={keyName!} value={value} isExpanded={isExpanded} />
+      <EllipsisComp {...compProps} keyName={keyName!} isExpanded={isExpanded} />
       <BracketsClose isVisiable={isExpanded || !showArrow} isBrackets={isArray || isMySet} {...compProps} />
-      <CountInfoComp value={value} keyName={keyName!} />
-      <CountInfoExtraComps value={value} keyName={keyName!} />
+      <CountInfoComp {...compProps} keyName={keyName!} />
+      <CountInfoExtraComps {...compProps} keyName={keyName!} />
       <Copied keyName={keyName!} value={value} expandKey={expandKey} parentValue={parentValue} keys={keys} />
     </span>
   );
