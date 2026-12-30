@@ -18,16 +18,23 @@ export const RowComp = <T extends object>(props: React.PropsWithChildren<RowComp
   const { Row: Comp = {} } = useSectionStore();
   const { as, render, children: _, ...reset } = Comp;
   const Elm = as || 'div';
+  const elmProps: React.HTMLAttributes<HTMLDivElement> = {
+    ...other,
+    ...reset,
+    // The row uses these to show and hide the copy button
+    onMouseEnter: (evn) => {
+      other.onMouseEnter?.(evn);
+      reset.onMouseEnter?.(evn);
+    },
+    onMouseLeave: (evn) => {
+      other.onMouseLeave?.(evn);
+      reset.onMouseLeave?.(evn);
+    },
+  };
   const child =
-    render &&
-    typeof render === 'function' &&
-    render({ ...other, ...reset, children }, { value, keyName, parentValue, keys });
+    render && typeof render === 'function' && render({ ...elmProps, children }, { value, keyName, parentValue, keys });
   if (child) return child;
-  return (
-    <Elm {...other} {...reset}>
-      {children}
-    </Elm>
-  );
+  return <Elm {...elmProps}>{children}</Elm>;
 };
 
 RowComp.displayName = 'JVR.RowComp';
