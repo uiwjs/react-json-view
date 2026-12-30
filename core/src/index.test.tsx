@@ -125,7 +125,12 @@ it('collapses nodes past a numeric depth and notifies onExpand', () => {
   expect(screen.getByText('l2')).toBeTruthy();
   expect(screen.queryByText('deep-secret')).toBeNull();
   fireEvent.click(container.querySelector('.w-rjv-arrow')!);
-  expect(onExpand).toHaveBeenCalledWith(expect.objectContaining({ expand: true, keyName: undefined }));
+  expect(screen.queryByText('l1')).toBeNull();
+  expect(onExpand).toHaveBeenLastCalledWith(expect.objectContaining({ expand: false, keyName: undefined }));
+  fireEvent.click(container.querySelector('.w-rjv-arrow')!);
+  fireEvent.click(screen.getByText('l2'));
+  expect(screen.getByText('l3')).toBeTruthy();
+  expect(onExpand).toHaveBeenLastCalledWith(expect.objectContaining({ expand: true, keyName: 'l2' }));
 });
 
 it('shows every level when collapsed is neither boolean nor number', () => {

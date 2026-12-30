@@ -30,9 +30,9 @@ export const NestedOpen = <T extends object>(props: NestedOpenProps<T>) => {
     isExpanded = !shouldExpand;
   }
   const click = () => {
-    const opt = { expand: !isExpanded, value, keyid: expandKey, keyName };
-    onExpand && onExpand(opt);
-    dispatchExpands({ [expandKey]: opt.expand });
+    // `isExpanded` is true while the node is collapsed.
+    onExpand && onExpand({ expand: isExpanded, value, keyid: expandKey, keyName });
+    dispatchExpands({ [expandKey]: !isExpanded });
   };
 
   const style: CSS.Properties<string | number> = { display: 'inline-flex', alignItems: 'center' };
