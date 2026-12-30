@@ -137,3 +137,21 @@ it('renders <JsonView.String /> test case', async () => {
     });
   });
 });
+
+it('passes the shown text as children to the render function', () => {
+  const show = (props: React.HTMLAttributes<HTMLSpanElement>, { type }: { type: 'type' | 'value' }) =>
+    type === 'value' && <span {...props} data-testid="shown" />;
+  const value = { yes: true, no: false, none: null as null, missing: undefined as undefined, big: BigInt(5), nan: NaN };
+  render(
+    <JsonView value={value}>
+      <JsonView.True render={show} />
+      <JsonView.False render={show} />
+      <JsonView.Null render={show} />
+      <JsonView.Undefined render={show} />
+      <JsonView.Bigint render={show} />
+      <JsonView.Nan render={show} />
+    </JsonView>,
+  );
+  const shown = screen.getAllByTestId('shown').map((elm) => elm.textContent);
+  expect(shown).toEqual(['true', 'false', 'null', 'undefined', '5n', 'NaN']);
+});
