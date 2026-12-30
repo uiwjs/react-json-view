@@ -178,6 +178,17 @@ it('renders empty objects and non-json values', () => {
   expect(screen.getByText('run')).toBeTruthy();
 });
 
+it('renders an empty object until there is a value', () => {
+  const { container, rerender } = render(<JsonView />);
+  expect(container.textContent).toBe('{}0 items');
+
+  rerender(<JsonView value={{ name: 'John' }} />);
+  expect(screen.getByText('John')).toBeTruthy();
+
+  rerender(<JsonView value={undefined} />);
+  expect(container.textContent).toBe('{}0 items');
+});
+
 it('does not shorten strings when shortenTextAfterLength is 0', () => {
   const text = 'x'.repeat(40);
   render(<JsonView value={{ text }} shortenTextAfterLength={0} />);

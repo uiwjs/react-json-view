@@ -163,7 +163,7 @@ const JsonView: JsonViewComponent = forwardRef<HTMLDivElement, JsonViewProps<obj
       ? Array.from(value)
       : value instanceof globalThis.Map
         ? Object.fromEntries(value)
-        : value;
+        : (value ?? {});
   const cls = ['w-json-view-container', 'w-rjv', className].filter(Boolean).join(' ');
   return (
     <Provider
