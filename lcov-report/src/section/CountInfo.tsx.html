@@ -107,15 +107,19 @@
 <a name='L42'></a><a href='#L42'>42</a>
 <a name='L43'></a><a href='#L43'>43</a>
 <a name='L44'></a><a href='#L44'>44</a>
-<a name='L45'></a><a href='#L45'>45</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">18x</span>
-<span class="cline-any cline-yes">18x</span>
-<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
@@ -125,29 +129,33 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">353x</span>
-<span class="cline-any cline-yes">353x</span>
+<span class="cline-any cline-yes">361x</span>
+<span class="cline-any cline-yes">361x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">353x</span>
+<span class="cline-any cline-yes">361x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">353x</span>
+<span class="cline-any cline-yes">361x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">339x</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-yes">347x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">339x</span>
+<span class="cline-any cline-yes">347x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">339x</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-yes">347x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">339x</span>
-<span class="cline-any cline-yes">338x</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">347x</span>
+<span class="cline-any cline-yes">346x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
@@ -167,12 +175,14 @@ CountInfo.displayName = 'JVR.CountInfo';
 export interface CountInfoCompProps&lt;T extends object&gt; {
   value?: T;
   keyName: string | number;
+  parentValue?: T;
+  keys?: (string | number)[];
 }
 &nbsp;
 export const CountInfoComp = &lt;K extends TagType, T extends object&gt;(
   props: SectionElementProps&lt;K&gt; &amp; CountInfoCompProps&lt;T&gt; &amp; React.HTMLAttributes&lt;HTMLElement&gt;,
 ) =&gt; {
-  const { value = {}, keyName, ...other } = props;
+  const { value = {}, keyName, parentValue, keys, ...other } = props;
   const { displayObjectSize } = useStore();
 &nbsp;
   const { CountInfo: Comp = {} } = useSectionStore();
@@ -189,7 +199,9 @@ export const CountInfoComp = &lt;K extends TagType, T extends object&gt;(
 &nbsp;
   const elmProps = { ...reset, ...other };
   const isRender = render &amp;&amp; typeof render === 'function';
-  const child = isRender &amp;&amp; render({ ...elmProps, 'data-length': len } as React.HTMLAttributes&lt;K&gt;, { value, keyName });
+  const child =
+    isRender &amp;&amp;
+    render({ ...elmProps, 'data-length': len } as React.HTMLAttributes&lt;K&gt;, { value, keyName, parentValue, keys });
   if (child) return child;
   return &lt;Elm {...elmProps} /&gt;;
 };
@@ -202,7 +214,7 @@ CountInfoComp.displayName = 'JVR.CountInfoComp';
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-30T10:18:47.443Z
+                at 2026-12-30T10:19:57.376Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
