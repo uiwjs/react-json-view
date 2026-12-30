@@ -32,9 +32,7 @@ export const CountInfoComp = <K extends TagType, T extends object>(
   reset.style = { ...reset.style, ...props.style };
 
   const len = Object.keys(value).length;
-  if (!reset.children) {
-    reset.children = `${len} item${len === 1 ? '' : 's'}`;
-  }
+  reset.children ??= `${len} item${len === 1 ? '' : 's'}`;
 
   const elmProps = { ...reset, ...other };
   const isRender = render && typeof render === 'function';
