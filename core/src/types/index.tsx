@@ -122,7 +122,10 @@ export const TypeTrue: FC<TypeProps> = ({ children, keyName, keys }) => {
   const type = isRender && render({ ...reset, style }, { type: 'type', value: children, keyName, keys });
   const child =
     isRender &&
-    render({ ...reset, children, className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
+    render(
+      { ...reset, children: children?.toString(), className: 'w-rjv-value' },
+      { type: 'value', value: children, keyName, keys },
+    );
   return (
     <Fragment>
       {displayDataTypes && (type || <Comp {...reset} style={style} />)}
@@ -150,7 +153,10 @@ export const TypeFalse: FC<TypeProps> = ({ children, keyName, keys }) => {
   const type = isRender && render({ ...reset, style }, { type: 'type', value: children, keyName, keys });
   const child =
     isRender &&
-    render({ ...reset, children, className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
+    render(
+      { ...reset, children: children?.toString(), className: 'w-rjv-value' },
+      { type: 'value', value: children, keyName, keys },
+    );
 
   return (
     <Fragment>
@@ -237,7 +243,10 @@ export const TypeBigint: FC<{ children?: BigInt } & Omit<TypeProps, 'children'>>
   const type = isRender && render({ ...reset, style }, { type: 'type', value: children, keyName, keys });
   const child =
     isRender &&
-    render({ ...reset, children, className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
+    render(
+      { ...reset, children: bigIntToString(children?.toString()), className: 'w-rjv-value' },
+      { type: 'value', value: children, keyName, keys },
+    );
 
   return (
     <Fragment>
@@ -333,7 +342,10 @@ export const TypeUndefined: FC<TypeProps> = ({ children, keyName, keys }) => {
   const type = isRender && render({ ...reset, style }, { type: 'type', value: children, keyName, keys });
   const child =
     isRender &&
-    render({ ...reset, children, className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
+    render(
+      { ...reset, children: 'undefined', className: 'w-rjv-value' },
+      { type: 'value', value: children, keyName, keys },
+    );
 
   return (
     <Fragment>
@@ -362,7 +374,7 @@ export const TypeNull: FC<TypeProps> = ({ children, keyName, keys }) => {
   const type = isRender && render({ ...reset, style }, { type: 'type', value: children, keyName, keys });
   const child =
     isRender &&
-    render({ ...reset, children, className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
+    render({ ...reset, children: 'null', className: 'w-rjv-value' }, { type: 'value', value: children, keyName, keys });
 
   return (
     <Fragment>
