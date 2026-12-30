@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react';
+import { Fragment, useRef, useContext } from 'react';
 import { useStore } from '../store';
 import { useExpandsStore } from '../store/Expands';
 import { useShowToolsDispatch } from '../store/ShowTools';
@@ -6,6 +6,7 @@ import { Value } from './Value';
 import { KeyNameComp } from '../section/KeyName';
 import { RowComp } from '../section/Row';
 import { Container } from '../Container';
+import { Ancestors, CIRCULAR_TEXT } from '../utils/circular';
 import { Quote, Colon } from '../symbol/';
 import { useHighlight } from '../utils/useHighlight';
 import { type SectionElementResult } from '../store/Section';
@@ -102,6 +103,7 @@ export const KeyValuesItem = <T extends object>(props: KeyValuesItemProps<T>) =>
   const { keyName, value, parentValue, level = 0, keys = [] } = props;
   const dispatch = useShowToolsDispatch();
   const subkeyid = useIdCompat();
+  const isCircular = useContext(Ancestors).includes(value);
   const isMyArray = Array.isArray(value);
   const isMySet = value instanceof Set;
   const isMyMap = value instanceof Map;
@@ -109,6 +111,14 @@ export const KeyValuesItem = <T extends object>(props: KeyValuesItemProps<T>) =>
   const isUrl = value instanceof URL;
   const isMyObject = value && typeof value === 'object' && !isMyArray && !isMySet && !isMyMap && !isDate && !isUrl;
   const isNested = isMyObject || isMyArray || isMySet || isMyMap;
+  if (isNested && isCircular) {
+    return (
+      <RowComp className="w-rjv-line" value={value as T} keyName={keyName} keys={keys} parentValue={parentValue}>
+        <KayName keyName={keyName} value={value as T} keys={keys} parentValue={parentValue} />
+        <span className="w-rjv-circular">{CIRCULAR_TEXT}</span>
+      </RowComp>
+    );
+  }
   if (isNested) {
     const myValue = isMySet
       ? Array.from(value as Set<any>)
