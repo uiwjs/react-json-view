@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>15/15</span>
+                <span class='fraction'>20/20</span>
             </div>
         
             
@@ -39,14 +39,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>19/19</span>
             </div>
         
             
@@ -96,15 +96,22 @@
 <a name='L31'></a><a href='#L31'>31</a>
 <a name='L32'></a><a href='#L32'>32</a>
 <a name='L33'></a><a href='#L33'>33</a>
-<a name='L34'></a><a href='#L34'>34</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
@@ -112,20 +119,27 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1343x</span>
-<span class="cline-any cline-yes">1342x</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1347x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1347x</span>
+<span class="cline-any cline-yes">1345x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
@@ -149,16 +163,23 @@ export const RowComp = &lt;T extends object&gt;(props: React.PropsWithChildren&l
   const { Row: Comp = {} } = useSectionStore();
   const { as, render, children: _, ...reset } = Comp;
   const Elm = as || 'div';
+  const elmProps: React.HTMLAttributes&lt;HTMLDivElement&gt; = {
+    ...other,
+    ...reset,
+    // The row uses these to show and hide the copy button
+    onMouseEnter: (evn) =&gt; {
+      other.onMouseEnter?.(evn);
+      reset.onMouseEnter?.(evn);
+    },
+    onMouseLeave: (evn) =&gt; {
+      other.onMouseLeave?.(evn);
+      reset.onMouseLeave?.(evn);
+    },
+  };
   const child =
-    render &amp;&amp;
-    typeof render === 'function' &amp;&amp;
-    render({ ...other, ...reset, children }, { value, keyName, parentValue, keys });
+    render &amp;&amp; typeof render === 'function' &amp;&amp; render({ ...elmProps, children }, { value, keyName, parentValue, keys });
   if (child) return child;
-  return (
-    &lt;Elm {...other} {...reset}&gt;
-      {children}
-    &lt;/Elm&gt;
-  );
+  return &lt;Elm {...elmProps}&gt;{children}&lt;/Elm&gt;;
 };
 &nbsp;
 RowComp.displayName = 'JVR.RowComp';
@@ -169,7 +190,7 @@ RowComp.displayName = 'JVR.RowComp';
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-30T03:23:31.422Z
+                at 2026-12-30T03:24:08.286Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
