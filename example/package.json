@@ -1,13 +1,13 @@
 {
   "name": "example",
-  "version": "2.0.0-alpha.49",
+  "version": "2.0.0-alpha.50",
   "preview": true,
   "scripts": {
     "build": "kkt build",
     "start": "kkt start"
   },
   "dependencies": {
-    "@uiw/react-json-view": "2.0.0-alpha.49",
+    "@uiw/react-json-view": "2.0.0-alpha.50",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
