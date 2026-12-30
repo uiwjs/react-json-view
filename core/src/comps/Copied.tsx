@@ -31,11 +31,13 @@ export const Copied = <T extends object, K extends TagType>(props: CopiedProps<T
   const [copied, setCopied] = useState(false);
   const { Copied: Comp = {} } = useSectionStore();
   const sectionBeforeCopy = Comp?.beforeCopy;
+  const sectionOnClick = Comp?.onClick;
 
   if (enableClipboard === false || !isShowTools) return null;
 
   const click = (event: React.MouseEvent<SVGSVGElement, MouseEvent>) => {
     event.stopPropagation();
+    sectionOnClick?.(event as never);
     let copyText = '';
     if (value === undefined || (typeof value === 'number' && !isFinite(value))) {
       copyText = String(value);
