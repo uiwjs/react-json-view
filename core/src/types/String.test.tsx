@@ -80,3 +80,36 @@ it('calls onClick of a short and of a long string', () => {
   expect(onClick).toHaveBeenCalledTimes(2);
   expect(long.textContent).toBe('a'.repeat(40));
 });
+
+it('keeps a selected substring expanded and still calls onClick', () => {
+  const onClick = jest.fn();
+  const text = 'Select part of this long string without collapsing it';
+  const { container } = render(
+    <JsonView value={{ text }}>
+      <JsonView.String onClick={onClick} />
+    </JsonView>,
+  );
+  const value = container.querySelector('.w-rjv-value')!;
+  fireEvent.click(value);
+  const selection = document.getSelection()!;
+  selection.setBaseAndExtent(value.firstChild!, 7, value.firstChild!, 11);
+
+  fireEvent.click(value);
+  expect(value.textContent).toBe(text);
+  expect(selection.toString()).toBe('part');
+  expect(onClick).toHaveBeenCalledTimes(2);
+
+  selection.collapseToEnd();
+  fireEvent.click(value);
+  expect(value.textContent).toBe(text.slice(0, 30) + '...');
+});
+
+it('allows expanding a string when text elsewhere is selected', () => {
+  const text = 'Another long string that can be expanded';
+  const { container } = render(<JsonView value={{ first: 'abc', second: text }} />);
+  const [first, second] = Array.from(container.querySelectorAll('.w-rjv-value'));
+  document.getSelection()!.selectAllChildren(first);
+
+  fireEvent.click(second);
+  expect(second.textContent).toBe(text);
+});
