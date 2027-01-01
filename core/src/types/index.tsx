@@ -57,6 +57,15 @@ type TypeProps = PropsWithChildren<{
   keys?: (string | number)[];
 }>;
 
+function hasSelectedText(element: HTMLElement) {
+  const selection = element.ownerDocument.getSelection();
+  if (!selection || selection.isCollapsed) return false;
+  for (let i = 0; i < selection.rangeCount; i++) {
+    if (selection.getRangeAt(i).intersectsNode(element)) return true;
+  }
+  return false;
+}
+
 export const TypeString: FC<TypeProps> = ({ children = '', keyName, keys }) => {
   const { Str = {}, displayDataTypes } = useTypesStore();
   const { shortenTextAfterLength: length = 30, stringEllipsis = '...' } = useStore();
@@ -79,7 +88,7 @@ export const TypeString: FC<TypeProps> = ({ children = '', keyName, keys }) => {
     if (childrenStr.length > length) {
       const { onClick } = reset;
       reset.onClick = (evn: React.MouseEvent<HTMLSpanElement>) => {
-        setOpened(!opened);
+        if (!hasSelectedText(evn.currentTarget)) setOpened(!opened);
         onClick?.(evn);
       };
     }
